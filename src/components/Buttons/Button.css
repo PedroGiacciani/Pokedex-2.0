@@ -1,0 +1,31 @@
+.btn{
+    padding: 7px;
+    min-width: 75px;
+    border-radius: 30px;
+    border: 0;
+    cursor: pointer;
+    box-shadow: 1px 1px 5px rgba(5, 5, 5, 0.219);
+    transition: all .2s ease;
+}
+
+.ativo{
+    background-color: #E73847;
+    color: white;
+}
+
+.btn-special{
+    margin: 0px 10px;
+    padding: 15px;
+    border-radius: 20px;
+    color: white;
+    font-weight: bolder;
+}
+
+.surprise{
+    background-color: #E73847;
+}
+
+.versus{
+    background-color: #FFCC35;
+    color: #252A34;
+}
