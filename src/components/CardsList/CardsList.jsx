@@ -1,6 +1,7 @@
 import axios from 'axios';
 import React, { useEffect, useState } from 'react';
 
+import PokemonCard from '../Cards/Card';
 
 const CardsList = () => {
     const [currentPage, setCurrentePage] = useState(1)
@@ -18,13 +19,9 @@ const CardsList = () => {
         fetchPokemons()
     }, [currentPage])
 
-    useEffect(() => {
-        console.log(pokemons)
-    }, [pokemons])
-
     return (  
         <div className="cards">
-            
+            {pokemons.map(e => <PokemonCard url={e.url} key={e.name}/>)}
         </div>
     );
 }
