@@ -3,9 +3,12 @@ import React, { useEffect, useState } from 'react';
 
 import PokemonCard from '../Cards/Card';
 
+import "./CardsList.css"
+
 const CardsList = () => {
     const [currentPage, setCurrentePage] = useState(1)
     const [pokemons, setPokemons] = useState([])
+    const [loading, setLoading] = useState(true)
 
     const limit = 20
 
@@ -13,15 +16,27 @@ const CardsList = () => {
 
     useEffect(() => {
         const fetchPokemons = async() => {
-            const {data} = await axios.get(`https://pokeapi.co/api/v2/pokemon?limit=${limit}&offset=${offSet}`)
-            setPokemons(data.results)
+            setLoading(true)
+
+            try {
+                const {data} = await axios.get(`https://pokeapi.co/api/v2/pokemon?limit=${limit}&offset=${offSet}`)
+                setPokemons(data.results)
+            } catch (error) {
+                console.log(error)
+            } finally{
+                setLoading(false)
+            }
         }
         fetchPokemons()
     }, [currentPage])
 
     return (  
         <div className="cards">
-            {pokemons.map(e => <PokemonCard url={e.url} key={e.name}/>)}
+            {loading? (
+                <p>Loading...</p>
+            ): (
+                pokemons.map(e => <PokemonCard url={e.url} key={e.name}/>)
+            )}
         </div>
     );
 }

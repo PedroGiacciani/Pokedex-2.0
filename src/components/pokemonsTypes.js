@@ -1,0 +1,20 @@
+export const pokemonsTypes = {
+    normal: { color: '#a8a77a', icon: "fa-regular fa-circle-dot"},
+    fire: {color: '#EE8130', icon: "fa-solid fa-fire"},
+    water: {color: '#6390F0', icon: "fa-solid fa-water"},
+    electric: {color: '#F7D02C', icon: "fa-solid fa-bolt-lightning"},
+    grass: {color: '#7AC74C', icon: "fa-solid fa-seedling"},
+    ice: {color: '#96D9D6', icon: "fa-solid fa-snowflake"},
+    fighting: {color: '#C22E28', icon: "fa-solid fa-hand-fist"},
+    poison: {color: '#A33EA1', icon: "fa-solid fa-skull-crossbones"},
+    ground: {color: '#E2BF65', icon: "fa-solid fa-mountain"},
+    flying: {color: '#A98FF3', icon: "fa-solid fa-wind"},
+    psychic: {color: '#F95587', icon: "fa-solid fa-brain"},
+    bug: {color: '#A6B91A', icon: "fa-solid fa-bug"},
+    rock: {color: '#B6A136', icon: "fa-solid fa-hill-rockslide"},
+    ghost: {color: '#735797', icon: "fa-solid fa-ghost"},
+    dragon: {color: '#6F35FC', icon: "fa-solid fa-dragon"},
+    dark: {color: '#705746', icon: "fa-brands fa-sith"},
+    steel: {color: '#B7B7CE', icon: "fa-solid fa-magnet"},
+    fairy: {color: '#D685AD', icon: "fa-solid fa-hand-sparkles"}
+}
