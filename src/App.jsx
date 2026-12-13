@@ -7,12 +7,16 @@ import './App.css'
 
 import Header from './components/Header/Header'
 import CardsList from './components/CardsList/CardsList'
+import Footer from './components/Footer/Footer'
 
 function App() {
   return (
     <>
-      <Header/>
-      <CardsList/>
+      <div className="separador">
+        <Header/>
+        <CardsList/>
+      </div>
+      <Footer/>
     </>
   )
 }

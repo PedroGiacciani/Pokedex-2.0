@@ -2,6 +2,7 @@ import axios from 'axios';
 import React, { useEffect, useState } from 'react';
 
 import PokemonCard from '../Cards/Card';
+import PaginationButtons from '../PaginationButtons/PaginationButtons';
 
 import "./CardsList.css"
 
@@ -9,6 +10,7 @@ const CardsList = () => {
     const [currentPage, setCurrentePage] = useState(1)
     const [pokemons, setPokemons] = useState([])
     const [loading, setLoading] = useState(true)
+    const [totalPages, setTotalPages] = useState(0)
 
     const limit = 20
 
@@ -21,6 +23,7 @@ const CardsList = () => {
             try {
                 const {data} = await axios.get(`https://pokeapi.co/api/v2/pokemon?limit=${limit}&offset=${offSet}`)
                 setPokemons(data.results)
+                setTotalPages(Math.ceil(data.count / limit))
             } catch (error) {
                 console.log(error)
             } finally{
@@ -30,14 +33,25 @@ const CardsList = () => {
         fetchPokemons()
     }, [currentPage])
 
+    const handlePageButtonClick = (btnValue) =>{
+        if(currentPage > totalPages){
+            setCurrentePage(totalPages)
+        }else{
+            setCurrentePage(btnValue)
+        }
+    }
+
     return (  
-        <div className="cards">
-            {loading? (
-                <p>Loading...</p>
-            ): (
-                pokemons.map(e => <PokemonCard url={e.url} key={e.name}/>)
-            )}
-        </div>
+        <>
+            <div className="cards">
+                {loading? (
+                    <p>Loading...</p>
+                ): (
+                    pokemons.map(e => <PokemonCard url={e.url} key={e.name}/>)
+                )}
+            </div>
+            <PaginationButtons currentPage={currentPage} onClick={handlePageButtonClick} totalPages={totalPages}/>
+        </>
     );
 }
  

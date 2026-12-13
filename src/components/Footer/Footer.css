@@ -1,0 +1,17 @@
+footer{
+    background-color: #B5D5CE;
+    margin-top: 10px;
+    padding: 5px;
+    text-align: center;
+    color: #252A34;
+    border-top: 2px solid #E65D6A;
+}
+
+footer a{
+    text-decoration: none;
+    color: #252A34;
+}
+
+footer a:hover{
+    text-decoration: underline;
+}

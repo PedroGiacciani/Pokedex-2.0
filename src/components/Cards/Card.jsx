@@ -47,7 +47,7 @@ const PokemonCard = ({url}) => {
                         className="pokemon-type" 
                         key={item.slot}
                         style={{
-                            backgroundColor: pokemonsTypes[item.type.name].color
+                            backgroundColor: pokemonsTypes[item.type.name].badge
                         }}
                     >
                         {item.type.name.toUpperCase()}
