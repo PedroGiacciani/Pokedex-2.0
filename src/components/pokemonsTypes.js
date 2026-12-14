@@ -18,3 +18,24 @@ export const pokemonsTypes = {
   steel:    { color: "#AEBBC8", badge: "#899BAE" },
   fairy:    { color: "#EBAFCB", badge: "#D987AF" }
 }
+
+export const pokemonsTypesList = [
+ 'normal',
+ 'fire',  
+ 'water',   
+ 'electric',
+ 'grass',
+ "ice",   
+ "fighting",
+ "poison",
+ "ground",  
+ "flying",  
+ "psychic",
+ "bug",     
+ "rock",    
+ "ghost",   
+ "dragon",  
+ "dark",  
+ "steel",   
+ "fairy"
+]

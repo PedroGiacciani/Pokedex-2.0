@@ -1,21 +1,29 @@
 import React from 'react'
 
 import Button from "../Buttons/Button"
+import { pokemonsTypesList } from '../pokemonsTypes.js'
 
 import './Header.css'
 
-const Header = () => {
+const Header = ({handleRegionFilterClick}) => {
     return(
         <header className="menu">
             <h1>Pokédex</h1>
             <div className="filters">
-                <Button>ALL</Button>
-                <Button>KANTO</Button>
-                <Button>JOHTO</Button>
-                <Button>HOENN</Button>
-                <Button>SINNOH</Button>
-                <Button>UNOVA</Button>
-                <Button>KALOS</Button>
+                <Button
+                    className='btn-filters'
+                    onClick={() => handleRegionFilterClick('pokemon')}
+                >
+                    ALL
+                </Button>
+                {pokemonsTypesList.map(type => (
+                    <Button
+                        className='btn-filters'
+                        onClick={() => handleRegionFilterClick({type})}
+                    >
+                        {type.toUpperCase()}
+                    </Button>
+                ))}
             </div>
             <div className="search">
                 <input type="text" placeholder='Search by name or id...'/>

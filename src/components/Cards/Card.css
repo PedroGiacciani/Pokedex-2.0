@@ -35,7 +35,7 @@
 .pokemon-img img{
     z-index: 1;
     position: relative;
-    width: 73%;
+    width: 55%;
     object-fit: contain;
 }
 
