@@ -23,7 +23,7 @@ const PaginationButtons = ({currentPage, onClick, totalPages}) => {
             ></i>
             <i 
                 className="fa-solid fa-angle-left"
-                onClick={() => onClick(currentPage - 1)}    
+                onClick={() => onClick(currentPage == 1? 1 : currentPage - 1)}    
             >
             </i>
             {

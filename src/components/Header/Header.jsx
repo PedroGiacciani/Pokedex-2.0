@@ -5,21 +5,24 @@ import { pokemonsTypesList } from '../pokemonsTypes.js'
 
 import './Header.css'
 
-const Header = ({handleRegionFilterClick}) => {
+const Header = ({handleTypeFilterClick, typeFilter}) => {
+    console.log(typeFilter)
     return(
         <header className="menu">
             <h1>Pokédex</h1>
             <div className="filters">
                 <Button
-                    className='btn-filters'
-                    onClick={() => handleRegionFilterClick('pokemon')}
+                    key={'all'}
+                    variant={typeFilter === 'pokemon'? 'active' : ''}
+                    onClick={() => handleTypeFilterClick('pokemon')}
                 >
                     ALL
                 </Button>
-                {pokemonsTypesList.map(type => (
+                {pokemonsTypesList.map(type => (    
                     <Button
-                        className='btn-filters'
-                        onClick={() => handleRegionFilterClick({type})}
+                        key={type}
+                        variant={typeFilter === type? 'active' : ''}
+                        onClick={() => handleTypeFilterClick(type)}
                     >
                         {type.toUpperCase()}
                     </Button>

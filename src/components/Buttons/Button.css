@@ -8,7 +8,7 @@
     transition: all .2s ease;
 }
 
-.ativo{
+.btn-active{
     background-color: #E73847;
     color: white;
 }

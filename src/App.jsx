@@ -14,14 +14,14 @@ function App() {
   const [typeFilter, setTypeFilter] = useState('pokemon')
   const [searchValue, setSearchValue] = useState(" ")
 
-  const handleRegionFilterClick = (filterValue) => {
+  const handleTypeFilterClick = (filterValue) => {
     setTypeFilter(filterValue)
   }
 
   return (
     <>
       <div className="separador">
-        <Header handleRegionFilterClick={handleRegionFilterClick}/>
+        <Header handleTypeFilterClick={handleTypeFilterClick} typeFilter={typeFilter}/>
         <CardsList typeFilter={typeFilter}/>
       </div>
       <Footer/>

@@ -21,10 +21,22 @@ const CardsList = ({typeFilter}) => {
             setLoading(true)
 
             try {
-                const {data} = await axios.get(`https://pokeapi.co/api/v2/pokemon?limit=${limit}&offset=${offSet}`)
-                console.log(data)
-                setPokemons(data.results)
-                setTotalPages(Math.ceil(data.count / limit))
+                if(typeFilter == 'pokemon'){
+                    const {data} = await axios.get(`https://pokeapi.co/api/v2/pokemon?limit=${limit}&offset=${offSet}`)
+                    console.log(data)
+                    setPokemons(data.results)
+                    setTotalPages(Math.ceil(data.count / limit))
+                }else{
+                    const {data} = await axios.get(`https://pokeapi.co/api/v2/type/${typeFilter}/`)
+                    console.log(data)
+
+                    const start = (currentPage - 1) * limit
+                    const pokemons = data.pokemon.slice(start, start + limit)
+
+                    setTotalPages(Math.ceil(data.pokemon.length / limit))
+                    setPokemons(pokemons.map(item => item.pokemon))  
+                    console.log(currentPage, totalPages)
+                }
             } catch (error) {
                 console.log(error)
             } finally{
@@ -43,10 +55,6 @@ const CardsList = ({typeFilter}) => {
         }
     }
 
-    useEffect(() => {
-
-    }, [typeFilter])
-
     return (  
         <>
             <div className="cards">
@@ -55,8 +63,7 @@ const CardsList = ({typeFilter}) => {
                 ): (
                     pokemons.map(e => <PokemonCard 
                         pokemonName={e.name} 
-                        key={e.name}
-                        typeFilter={typeFilter}    
+                        key={e.name}  
                     />)
                 )
             }
