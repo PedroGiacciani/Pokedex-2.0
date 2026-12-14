@@ -22,17 +22,23 @@ const PokemonCard = ({pokemonName}) => {
         )
     }
     
-    const pokemonType = pokemon.types[0].type.name
+    const pokemonType1 = pokemon.types[0].type.name
+    const pokemonType2 = pokemon.types[1]?.type.name
 
     return (  
         <div className="pokemon-card">
             <div 
                 className="card-background" 
                 style={
-                    {
-                        backgroundColor: pokemonsTypes[pokemonType].color
-                    }
-                }
+                    pokemon.types.length > 1 ? 
+                        {
+                            backgroundImage: `linear-gradient(135deg, ${pokemonsTypes[pokemonType1].color}, ${pokemonsTypes[pokemonType2].color})`   
+                        } 
+                        :   
+                        {
+                            backgroundColor: pokemonsTypes[pokemonType1].color
+                        }
+                }                
             ></div>
             <div className="pokemon-img">
                 <img src={pokemon.sprites.front_default} alt={`${pokemon.name}`} />
