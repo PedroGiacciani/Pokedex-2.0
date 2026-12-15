@@ -5,23 +5,7 @@ import "./Card.css"
 
 import { pokemonsTypes } from '../pokemonsTypes.js';
 
-const PokemonCard = ({pokemonName}) => {
-    const [pokemon, setPokemon] = useState(null)
-
-    useEffect(() => {
-        const fetchPokemons = async() =>{
-            const { data } = await axios.get(`https://pokeapi.co/api/v2/pokemon/${pokemonName}/`)
-            setPokemon(data)
-        }
-        fetchPokemons()
-    }, [pokemonName], )
-
-    if(!pokemon){
-        return(
-            <p>Loading...</p>
-        )
-    }
-    
+const PokemonCard = ({pokemon}) => {
     const pokemonType1 = pokemon.types[0].type.name
     const pokemonType2 = pokemon.types[1]?.type.name
 

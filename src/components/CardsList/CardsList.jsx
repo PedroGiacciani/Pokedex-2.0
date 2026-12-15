@@ -4,6 +4,9 @@ import React, { useEffect, useEffectEvent, useState } from 'react';
 import PokemonCard from '../Cards/Card';
 import PaginationButtons from '../PaginationButtons/PaginationButtons';
 
+import { getPokemons, getOnePokemon } from '../../services/pokemonServices.js';
+import { getTypes } from '../../services/typesServices.js';
+
 import "./CardsList.css"
 
 const CardsList = ({typeFilter}) => {
@@ -22,17 +25,22 @@ const CardsList = ({typeFilter}) => {
 
             try {
                 if(typeFilter == 'pokemon'){
-                    const {data} = await axios.get(`https://pokeapi.co/api/v2/pokemon?limit=${limit}&offset=${offSet}`)
-                    setPokemons(data.results)
+                    const data = await getPokemons(limit, offSet)
+                    const pokemons = await Promise.all(
+                        data.results.map((pokemon) => getOnePokemon(pokemon.name))
+                    )
+                    setPokemons(pokemons)
                     setTotalPages(Math.ceil(data.count / limit))
                 }else{
-                    const {data} = await axios.get(`https://pokeapi.co/api/v2/type/${typeFilter}/`)
-                    
+                    const data = await getTypes(typeFilter)
                     const start = (currentPage - 1) * limit
-                    const pokemons = data.pokemon.slice(start, start + limit)
-
-                    setTotalPages(Math.ceil(data.pokemon.length / limit))
-                    setPokemons(pokemons.map(item => item.pokemon))  
+                    const pokemonsList = data.pokemon.slice(start, start + limit)
+                    
+                    const pokemons = await Promise.all(
+                        pokemonsList.map((item) => getOnePokemon(item.pokemon.name))
+                    )
+                    setPokemons(pokemons)
+                    setTotalPages(Math.ceil(data.pokemon.length / limit))                
                 }
             } catch (error) {
                 console.log(error)
@@ -52,15 +60,22 @@ const CardsList = ({typeFilter}) => {
         }
     }
 
+    useEffect(() => {
+        setCurrentePage(1)
+    }, [typeFilter])
+
     return (  
         <>
             <div className="cards">
                 {loading? (
-                    <p>Loading...</p>
+                    <div className='loading-message'>
+                        <h3>Hunting pokémons...</h3>
+                        <p>Gotta Load 'em All!</p>
+                    </div>                    
                 ): (
                     pokemons.map(e => <PokemonCard 
-                        pokemonName={e.name} 
-                        key={e.name}  
+                        pokemon={e} 
+                        key={e.id}  
                     />)
                 )
             }
