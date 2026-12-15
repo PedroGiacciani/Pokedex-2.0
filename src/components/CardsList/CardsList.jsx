@@ -9,11 +9,12 @@ import { getTypes } from '../../services/typesServices.js';
 
 import "./CardsList.css"
 
-const CardsList = ({typeFilter}) => {
+const CardsList = ({typeFilter, searchValue}) => {
     const [currentPage, setCurrentePage] = useState(1)
     const [pokemons, setPokemons] = useState([])
     const [loading, setLoading] = useState(true)
     const [totalPages, setTotalPages] = useState(0)
+    const [search, setSearch] = useState([])
 
     const limit = 20
 
@@ -25,12 +26,22 @@ const CardsList = ({typeFilter}) => {
 
             try {
                 if(typeFilter == 'pokemon'){
-                    const data = await getPokemons(limit, offSet)
-                    const pokemons = await Promise.all(
-                        data.results.map((pokemon) => getOnePokemon(pokemon.name))
-                    )
-                    setPokemons(pokemons)
-                    setTotalPages(Math.ceil(data.count / limit))
+                    if(searchValue.length == 0){
+                        const data = await getPokemons(limit, offSet)
+                        const pokemons = await Promise.all(
+                            data.results.map((pokemon) => getOnePokemon(pokemon.name))
+                        )
+                        setPokemons(pokemons)
+                        setTotalPages(Math.ceil(data.count / limit))                        
+                    }else{
+                        const data = await getPokemons(1500, 0)
+                        setSearch(data.results.filter(pokemon => pokemon.name.includes(searchValue)))
+                        const pokemons = await Promise.all(
+                            search.map(pokemon => getOnePokemon(pokemon.name))
+                        )
+                        setPokemons(pokemons)
+                        setTotalPages(1)                      
+                    }
                 }else{
                     const data = await getTypes(typeFilter)
                     const start = (currentPage - 1) * limit
@@ -50,7 +61,7 @@ const CardsList = ({typeFilter}) => {
         }
         fetchPokemons()
 
-    }, [currentPage, typeFilter])
+    }, [currentPage, typeFilter, searchValue])
 
     const handlePageButtonClick = (btnValue) =>{
         if(currentPage > totalPages){
@@ -64,6 +75,11 @@ const CardsList = ({typeFilter}) => {
         setCurrentePage(1)
     }, [typeFilter])
 
+    useEffect(() => {
+        console.log(pokemons.length)
+        console.log(search)
+    }, [pokemons, search])
+
     return (  
         <>
             <div className="cards">
@@ -72,15 +88,35 @@ const CardsList = ({typeFilter}) => {
                         <h3>Hunting pokémons...</h3>
                         <p>Gotta Load 'em All!</p>
                     </div>                    
-                ): (
+                ): searchValue.length === 0? (
                     pokemons.map(e => <PokemonCard 
                         pokemon={e} 
                         key={e.id}  
-                    />)
+                    />) 
+                ) :
+                (
+                    search.length === 0? (
+                        <div className='loading-message'>
+                            <h3>Oops, no Pokémon Found</h3>
+                            <p>Looks like this pokémon is hiding!</p>
+                            <p>Check the spelling and try again</p>
+                        </div>
+                    ) : (
+                        pokemons.map(e => <PokemonCard 
+                            pokemon={e} 
+                            key={e.id}  
+                        />) 
+                    )   
                 )
             }
             </div>
-            <PaginationButtons currentPage={currentPage} onClick={handlePageButtonClick} totalPages={totalPages}/>
+            {
+                totalPages === 1 || loading || pokemons.length == 0? (
+                    ''
+                ) : (
+                    <PaginationButtons currentPage={currentPage} onClick={handlePageButtonClick} totalPages={totalPages}/>
+                )
+            }
         </>
     );
 }

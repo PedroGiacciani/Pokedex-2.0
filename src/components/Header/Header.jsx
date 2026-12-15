@@ -5,8 +5,7 @@ import { pokemonsTypesList } from '../pokemonsTypes.js'
 
 import './Header.css'
 
-const Header = ({handleTypeFilterClick, typeFilter}) => {
-    console.log(typeFilter)
+const Header = ({handleTypeFilterClick, typeFilter, handleSearchInputChange}) => {
     return(
         <header className="menu">
             <h1>Pokédex</h1>
@@ -29,7 +28,7 @@ const Header = ({handleTypeFilterClick, typeFilter}) => {
                 ))}
             </div>
             <div className="search">
-                <input type="text" placeholder='Search by name or id...'/>
+                <input type="text" placeholder='Search by name or id...' onChange={handleSearchInputChange}/>
                 <Button variant='special surprise'>SURPRISE ME! &#x1F3B2;</Button>
                 <Button variant='special versus'>VS BATTLE &#x2694;</Button>
             </div>

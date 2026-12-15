@@ -9,17 +9,21 @@ import axios from 'axios'
 
 function App() {
   const [typeFilter, setTypeFilter] = useState('pokemon')
-  const [searchValue, setSearchValue] = useState(" ")
+  const [searchValue, setSearchValue] = useState("")
 
   const handleTypeFilterClick = (filterValue) => {
     setTypeFilter(filterValue)
   }
 
+  const handleSearchInputChange = (e) => {
+    setSearchValue(e.target.value)
+  }
+
   return (
     <>
       <div className="separador">
-        <Header handleTypeFilterClick={handleTypeFilterClick} typeFilter={typeFilter}/>
-        <CardsList typeFilter={typeFilter}/>
+        <Header handleTypeFilterClick={handleTypeFilterClick} typeFilter={typeFilter} handleSearchInputChange={handleSearchInputChange}/>
+        <CardsList typeFilter={typeFilter} searchValue={searchValue}/>
       </div>
       <Footer/>
     </>
