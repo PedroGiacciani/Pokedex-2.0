@@ -35,10 +35,13 @@ const CardsList = ({typeFilter, searchValue}) => {
                         setTotalPages(Math.ceil(data.count / limit))                        
                     }else{
                         const data = await getPokemons(1500, 0)
-                        setSearch(data.results.filter(pokemon => pokemon.name.includes(searchValue)))
+                        const filteredPokemons = data.results.filter(pokemon => pokemon.name.includes(searchValue.toLowerCase()))
+                        setSearch(filteredPokemons)
+                        console.log(search)
                         const pokemons = await Promise.all(
-                            search.map(pokemon => getOnePokemon(pokemon.name))
+                            filteredPokemons.map(pokemon => getOnePokemon(pokemon.name))
                         )
+                        console.log(pokemons)
                         setPokemons(pokemons)
                         setTotalPages(1)                      
                     }

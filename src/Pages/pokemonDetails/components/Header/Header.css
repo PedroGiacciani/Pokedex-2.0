@@ -1,0 +1,18 @@
+.btn-back{
+    display: flex;
+    align-items: center;
+    margin: 10px;
+    background-color: rgba(0, 0, 0, 0);
+    border: 2px solid black;
+    font-weight: bolder;
+    font-size: 1em;
+    transition: all .2s ease;
+}
+
+.btn-back:hover{
+    background-color: rgba(0, 0, 0, 0.219);
+}
+
+i{
+    font-size: 1.3em;
+}

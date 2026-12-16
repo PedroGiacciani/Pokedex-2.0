@@ -1,16 +1,24 @@
 import React, { use, useEffect, useState } from 'react';
 import axios from 'axios';
+import { useNavigate } from 'react-router-dom';
 
 import "./Card.css"
 
 import { pokemonsTypes } from '../pokemonsTypes.js';
 
 const PokemonCard = ({pokemon}) => {
+    const navigate = useNavigate()
     const pokemonType1 = pokemon.types[0].type.name
     const pokemonType2 = pokemon.types[1]?.type.name
 
+    const handleCardClick = () => {
+        navigate(`pokemon/${pokemon.id}`, {
+            state: { pokemon }
+        })
+    }
+
     return (  
-        <div className="pokemon-card">
+        <div className="pokemon-card" onClick={handleCardClick}>
             <div 
                 className="card-background" 
                 style={

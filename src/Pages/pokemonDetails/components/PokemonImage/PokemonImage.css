@@ -1,0 +1,49 @@
+.pokemon-details{
+    display: flex;
+    flex-direction: column;
+}
+
+.pokemon-img-details{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.pokemon-img-details img{
+    width: 80%;
+}
+
+.details{
+    margin: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.details .num{
+    font-weight: normal;
+}
+
+.details h1{
+    text-transform: capitalize;
+}
+
+.name,
+.pokemon-types,
+.pokemon-height,
+.pokemon-weight{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin: 3px;
+}
+
+.pokemons-types .types .pokemon-type{
+    padding: 7px;
+    border-radius: 30px;
+    margin: 0px 5px;
+    color: white;
+    font-size: .85em;
+    font-weight: bolder;
+}

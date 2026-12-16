@@ -1,32 +1,35 @@
-import { useEffect, useState } from 'react'
+import {Route, BrowserRouter as Router, Routes} from "react-router-dom"
 
 import './App.css'
 
-import Header from './components/Header/Header'
-import CardsList from './components/CardsList/CardsList'
+import HomePage from './Pages/Home/home'
+import PokemonDescription from "./Pages/pokemonDetails/pokemonDescription"
 import Footer from './components/Footer/Footer'
-import axios from 'axios'
 
 function App() {
-  const [typeFilter, setTypeFilter] = useState('pokemon')
-  const [searchValue, setSearchValue] = useState("")
-
-  const handleTypeFilterClick = (filterValue) => {
-    setTypeFilter(filterValue)
-  }
-
-  const handleSearchInputChange = (e) => {
-    setSearchValue(e.target.value)
-  }
 
   return (
-    <>
-      <div className="separador">
-        <Header handleTypeFilterClick={handleTypeFilterClick} typeFilter={typeFilter} handleSearchInputChange={handleSearchInputChange}/>
-        <CardsList typeFilter={typeFilter} searchValue={searchValue}/>
-      </div>
-      <Footer/>
-    </>
+    <Router>
+      <>
+        <div className="separador">
+          <Routes>
+            <Route
+              path='/'
+              element={<HomePage/>}
+            >
+
+            </Route>
+            <Route
+              path="/pokemon/:id"
+              element={<PokemonDescription/>}
+            >
+
+            </Route>
+          </Routes>
+        </div>
+        <Footer/>
+      </>
+    </Router>
   )
 }
 
