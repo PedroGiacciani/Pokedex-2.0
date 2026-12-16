@@ -1,0 +1,23 @@
+.pokemon-details-card{
+    background-color: white;
+    margin: 10px;
+    padding: 10px;
+    border-radius: 15px;   
+    box-shadow: 1px 1px 10px rgba(0, 0, 0, 0.171);
+}
+
+.stats-bars{
+    width: 100%;
+    display: flex;
+}
+
+.stats-items{
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+}
+
+.base-stats, .max-stats{
+    width: 50%;
+}

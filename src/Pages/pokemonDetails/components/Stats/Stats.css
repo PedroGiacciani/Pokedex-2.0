@@ -1,0 +1,31 @@
+.stats-info{
+    display: flex;
+    flex-direction: column;
+    width: 90%;
+}
+
+.stats-name{
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    color: #252A34;
+    text-transform: capitalize;
+}
+
+.value{
+    font-weight: bolder;
+}
+
+.stats-bar{
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.144);
+    border-radius: 20px;
+    margin: 5px 0px;
+}
+
+.stats-colored{
+    background-color: #252A34;
+    padding: 10px;
+    border-radius: 20px;
+}

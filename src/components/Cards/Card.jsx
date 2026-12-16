@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom';
 
 import "./Card.css"
 
-import { pokemonsTypes } from '../pokemonsTypes.js';
+import { pokemonsTypes } from '../../utils/pokemonsTypes';
 
 const PokemonCard = ({pokemon}) => {
     const navigate = useNavigate()

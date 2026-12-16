@@ -2,13 +2,15 @@ import React, { useEffect } from 'react';
 import { useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 
-import { getOnePokemon } from '../../services/pokemonServices.js';
-import { pokemonsTypes } from '../../components/pokemonsTypes.js';
+import { pokemonsTypes } from '../../utils/pokemonsTypes.js';
 
 import './PokemonDescription.css'
 
 import Header from './components/Header/Header.jsx';
 import PokemonImage from './components/PokemonImage/pokemonImage.jsx';
+import PokemonDetailsCard from './components/PokemonDetailsCard/PokemonDetailsCard.jsx';
+
+import { getPokemonSpecies } from '../../services/speciesService.js';
 
 const PokemonDescription = () => {
     const params = useParams()
@@ -16,8 +18,16 @@ const PokemonDescription = () => {
     const location = useLocation()
 
     const pokemon = location.state?.pokemon
+    const [species, setSpecies] = useState(null)
 
-    console.log(pokemon)
+    useEffect(() => {
+        const fetchSpecies = async() => {
+            const data = await getPokemonSpecies(params.id)
+            setSpecies(data)
+        }
+        fetchSpecies()
+    }, [params.id])
+
     const pokemonType1 = pokemon.types[0].type.name
     const pokemonType2 = pokemon.types[1]?.type.name
 
@@ -39,8 +49,9 @@ const PokemonDescription = () => {
                 }
             }
         >
-            <Header onClick={handleBackButtonClick}/>
-            <PokemonImage pokemon={pokemon} />
+            <Header className='header' onClick={handleBackButtonClick}/>
+            <PokemonImage pokemon={pokemon} species={species} className='pokemon-image'/>
+            <PokemonDetailsCard pokemon={pokemon} species={species} className='pokemon-details-card'/>
         </div>
     );
 }

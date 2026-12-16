@@ -1,7 +1,7 @@
 import React from 'react'
 
 import Button from "../Buttons/Button"
-import { pokemonsTypesList } from '../pokemonsTypes.js'
+import { pokemonsTypesList } from '../../utils/pokemonsTypes'
 
 import './Header.css'
 

@@ -2,7 +2,7 @@ import React from 'react';
 
 import './Header.css'
 
-const Header = ({onClick}) => {
+const Header = ({onClick, className}) => {
     return ( 
         <div className="header">
             <button className="btn-back" onClick={onClick}>
