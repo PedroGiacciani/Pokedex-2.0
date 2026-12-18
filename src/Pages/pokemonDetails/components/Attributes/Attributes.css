@@ -2,15 +2,16 @@
     display: flex;
     flex-flow: row wrap;
     justify-content: space-around;
+    align-items: center;
     margin: 20px auto;
-    max-width: 600px;
+    max-width: 650px;
 }
 
 .attributes{
     display: flex;
     flex-direction: column;
     align-items: center;
-    margin: 5px;
+    margin: 10px;
 }
 
 .attribute-value{

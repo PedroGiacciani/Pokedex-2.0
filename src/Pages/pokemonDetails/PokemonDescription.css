@@ -6,6 +6,7 @@
 .pokemon-details-card{
     margin: 0px 10px;
     border-radius: 15px;
+    max-height: 1052px;
 }
 
 

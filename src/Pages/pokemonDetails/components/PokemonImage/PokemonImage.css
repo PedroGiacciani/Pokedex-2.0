@@ -13,23 +13,23 @@
     width: 80%;
 }
 
-.details{
+.physics-details{
     margin: 20px;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
 }
 
-.details .num{
+.physics-details .num{
     font-weight: normal;
 }
 
-.details h1{
+.physics-details h1{
     text-transform: capitalize;
 }
 
 .name,
-.pokemons-types,
+.pkm-types,
 .pokemon-height,
 .pokemon-weight,
 .summary{
@@ -52,9 +52,21 @@
     display: flex;
 }
 
-.pokemons-types .pokemon-type{
+.pkm-types .pkm-type{
     padding: 10px;
     border-radius: 30px;
     color: white;
     font-size: .8em;
+    margin: 0px 5px;
+    font-weight: bolder;
+}
+
+@media screen and (min-width: 1700px) {
+    .name,
+    .pkm-types,
+    .pokemon-height,
+    .pokemon-weight,
+    .summary{
+        font-size: 1.5em;
+    }
 }

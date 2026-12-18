@@ -55,11 +55,11 @@ const PokemonDescription = () => {
             style={
                 pokemon.types.length > 1? 
                 {
-                    backgroundImage: `linear-gradient(135deg, ${pokemonsTypes[pokemonType1].color}, ${pokemonsTypes[pokemonType2].color})`
+                    backgroundImage: `linear-gradient(135deg, ${pokemonsTypes[pokemonType1].color}, ${pokemonsTypes[pokemonType2].backGround})`
                 }
                 :
                 {
-                    backgroundColor: `${pokemonsTypes[pokemonType1].color}`
+                    backgroundColor: `${pokemonsTypes[pokemonType1].backGround}`
                 }
             }
         >
