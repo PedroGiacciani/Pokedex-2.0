@@ -9,7 +9,6 @@ import { pokemonsTypes } from '../../../../utils/pokemonsTypes';
 const Defenses = ({types, stat}) => {
     const defenses = calculateDefenses(types)
     var defensesFiltered = []
-    console.log(defenses)
 
     if(stat === 'strong'){
         defensesFiltered = Object.entries(defenses).filter(([types, value]) => value < 1)
@@ -17,8 +16,6 @@ const Defenses = ({types, stat}) => {
         defensesFiltered = Object.entries(defenses).filter(([types, value]) => value > 1)
     }
     
-    console.log(defensesFiltered)
-
     return ( 
         <div className="attribute-stats">
             {defensesFiltered.map((item) => (
