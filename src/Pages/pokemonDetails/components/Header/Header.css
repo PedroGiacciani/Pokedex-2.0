@@ -1,7 +1,10 @@
+.header{
+    padding: 10px 0px;
+}
+
 .btn-back{
     display: flex;
     align-items: center;
-    margin: 10px;
     background-color: rgba(0, 0, 0, 0);
     border: 2px solid black;
     font-weight: bolder;

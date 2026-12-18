@@ -1,8 +1,8 @@
 .pokemon-details-card{
+    display: flex;
+    flex-direction: column;
     background-color: white;
-    margin: 10px;
     padding: 10px;
-    border-radius: 15px;   
     box-shadow: 1px 1px 10px rgba(0, 0, 0, 0.171);
 }
 
@@ -20,4 +20,24 @@
 
 .base-stats, .max-stats{
     width: 50%;
+}
+
+.options{
+    margin-top: 20px;
+    display: flex;
+    justify-content: space-around;
+    border-bottom: 3px solid rgba(0, 0, 0, 0.171);
+}
+
+.options-card{
+    margin-top: 20px;
+}
+
+.options h2{
+    cursor: pointer;
+    transition: all .3s ease;
+}
+
+.title-active{
+    box-shadow: 0px 3px 0px #252f42;
 }

@@ -1,11 +1,18 @@
 .pokemon-details{
-    height: 100vh;
+    min-height: 100vh;
+    padding-bottom: 20px;
 }
 
-@media screen and (min-width: 900px){
+.pokemon-details-card{
+    margin: 0px 10px;
+    border-radius: 15px;
+}
+
+
+@media screen and (min-width: 1100px){
     .pokemon-details{
         display: grid;
-        grid-template-rows: auto 1fr;
+        grid-template-rows: 250px auto 1fr;
         grid-template-columns: 1fr 1.4fr;
     }
 
@@ -22,5 +29,7 @@
     .pokemon-details-card{
         grid-row: 2;
         grid-column: 2 / -1;
+        margin-right: 0px;
+        border-radius: 15px 0px 0px 15px;
     }
 }

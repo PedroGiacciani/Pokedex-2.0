@@ -11,6 +11,7 @@ import PokemonImage from './components/PokemonImage/pokemonImage.jsx';
 import PokemonDetailsCard from './components/PokemonDetailsCard/PokemonDetailsCard.jsx';
 
 import { getPokemonSpecies } from '../../services/speciesService.js';
+import { getTypes } from '../../services/typesServices.js';
 
 const PokemonDescription = () => {
     const params = useParams()
@@ -19,13 +20,26 @@ const PokemonDescription = () => {
 
     const pokemon = location.state?.pokemon
     const [species, setSpecies] = useState(null)
+    const [types, setTypes] = useState([])
 
     useEffect(() => {
         const fetchSpecies = async() => {
             const data = await getPokemonSpecies(params.id)
             setSpecies(data)
         }
+
+        const fetchTypes = async() => {
+            const type1 = await getTypes(pokemon.types[0].type.name)
+            const type2 = await getTypes(pokemon.types[1]?.type.name)
+            if(type2 == ''){
+                setTypes([type1])
+            }else{
+                setTypes([type1, type2])
+            }
+        }
+
         fetchSpecies()
+        fetchTypes()
     }, [params.id])
 
     const pokemonType1 = pokemon.types[0].type.name
@@ -51,7 +65,7 @@ const PokemonDescription = () => {
         >
             <Header className='header' onClick={handleBackButtonClick}/>
             <PokemonImage pokemon={pokemon} species={species} className='pokemon-image'/>
-            <PokemonDetailsCard pokemon={pokemon} species={species} className='pokemon-details-card'/>
+            <PokemonDetailsCard pokemon={pokemon} types={types} className='pokemon-details-card'/>
         </div>
     );
 }

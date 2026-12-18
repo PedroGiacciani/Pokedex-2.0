@@ -37,11 +37,9 @@ const CardsList = ({typeFilter, searchValue}) => {
                         const data = await getPokemons(1500, 0)
                         const filteredPokemons = data.results.filter(pokemon => pokemon.name.includes(searchValue.toLowerCase()))
                         setSearch(filteredPokemons)
-                        console.log(search)
                         const pokemons = await Promise.all(
                             filteredPokemons.map(pokemon => getOnePokemon(pokemon.name))
                         )
-                        console.log(pokemons)
                         setPokemons(pokemons)
                         setTotalPages(1)                      
                     }
@@ -77,11 +75,6 @@ const CardsList = ({typeFilter, searchValue}) => {
     useEffect(() => {
         setCurrentePage(1)
     }, [typeFilter])
-
-    useEffect(() => {
-        console.log(pokemons.length)
-        console.log(search)
-    }, [pokemons, search])
 
     return (  
         <>
