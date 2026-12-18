@@ -11,23 +11,20 @@ function App() {
   return (
     <Router>
       <>
-        <div className="separador">
-          <Routes>
-            <Route
-              path='/'
-              element={<HomePage/>}
-            >
+        <Routes>
+          <Route
+            path='/'
+            element={<HomePage/>}
+          >
 
-            </Route>
-            <Route
-              path="/pokemon/:id"
-              element={<PokemonDescription/>}
-            >
+          </Route>
+          <Route
+            path="/pokemon/:id"
+            element={<PokemonDescription/>}
+          >
 
-            </Route>
-          </Routes>
-        </div>
-        <Footer/>
+          </Route>
+        </Routes>
       </>
     </Router>
   )

@@ -3,6 +3,8 @@ footer{
     padding: 5px;
     text-align: center;
     color: #252A34;
+    font-weight: bolder;
+    font-size: 1.1em;
     border-top: 2px solid #E65D6A;
 }
 
