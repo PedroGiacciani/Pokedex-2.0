@@ -20,7 +20,7 @@ const HomePage = () => {
     setSearchValue(e.target.value)
   }
 
-    return(
+  return(
         <>
             <div className="separador">
               <Header handleTypeFilterClick={handleTypeFilterClick} typeFilter={typeFilter} handleSearchInputChange={handleSearchInputChange}/>
@@ -28,7 +28,7 @@ const HomePage = () => {
             </div>
             <Footer/> 
         </>
-    )
+  )
 }
 
 export default HomePage

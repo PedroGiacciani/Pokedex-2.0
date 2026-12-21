@@ -4,7 +4,9 @@ import './App.css'
 
 import HomePage from './Pages/Home/home'
 import PokemonDescription from "./Pages/pokemonDetails/pokemonDescription"
-import Footer from './components/Footer/Footer'
+import SurprisePage from './Pages/SurprisePage/SurprisePage'
+import BattlePage from "./Pages/BattlePage/BattlePage"
+
 
 function App() {
 
@@ -23,6 +25,18 @@ function App() {
             element={<PokemonDescription/>}
           >
 
+          </Route>
+          <Route
+            path="/surprise"
+            element={<SurprisePage/>}
+          >
+
+          </Route>
+          <Route
+            path="/battle"
+            element={<BattlePage/>}
+          >
+            
           </Route>
         </Routes>
       </>

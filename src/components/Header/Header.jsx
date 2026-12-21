@@ -1,4 +1,5 @@
 import React from 'react'
+import { useNavigate } from 'react-router-dom'
 
 import Button from "../Buttons/Button"
 import { pokemonsTypesList } from '../../utils/pokemonsTypes'
@@ -6,6 +7,16 @@ import { pokemonsTypesList } from '../../utils/pokemonsTypes'
 import './Header.css'
 
 const Header = ({handleTypeFilterClick, typeFilter, handleSearchInputChange}) => {
+    const navigate = useNavigate()
+
+    const handleSurpriseButtonClick = () =>{
+        navigate('/surprise')
+    }
+
+    const handleBattleButtonClick = () => {
+        navigate('/battle')
+    }
+
     return(
         <header className="menu">
             <h1>Pokédex</h1>
@@ -29,8 +40,8 @@ const Header = ({handleTypeFilterClick, typeFilter, handleSearchInputChange}) =>
             </div>
             <div className="search">
                 <input type="text" placeholder='Search by name or id...' onChange={handleSearchInputChange}/>
-                <Button variant='special surprise'>SURPRISE ME! &#x1F3B2;</Button>
-                <Button variant='special versus'>VS BATTLE &#x2694;</Button>
+                <Button variant='special surprise' onClick={handleSurpriseButtonClick} >SURPRISE ME! &#x1F3B2;</Button>
+                <Button variant='special versus' onClick={handleBattleButtonClick}>VS BATTLE &#x2694;</Button>
             </div>
         </header>
     )
