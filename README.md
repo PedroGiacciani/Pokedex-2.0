@@ -46,7 +46,7 @@ An interactive pokédex made with react, javaScript and PokeApi featuring pokemo
 ![Mistery pokemon page screenshot](./screenshots/surprise-page.png)
 
 # Author
-Pedro Henrique Giacciani Ausgusto
+Pedro Henrique Giacciani Augusto
 
 [Instagram](https://instagram.com/pedrogiacciani)
 
