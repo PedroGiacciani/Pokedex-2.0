@@ -1,16 +1,47 @@
-# React + Vite
+# Pokédex
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+An interactive pokédex made with react, javaScript and PokeApi featuring pokemon search, type filtering, pagination and detailed information
 
-Currently, two official plugins are available:
+# Preview
+[Access the project on air!](https://pokedex-yn9g.onrender.com)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+# Features
+- Pokemons list
+- Search by name
+- Filter by type
+- Pagination
+- Details page
+- Statistics and informations
+- Random pokemon (Mystery Pokémon)
 
-## React Compiler
+# Technologies
+- React
+- JavaScript
+- CSS
+- Vite
+- PokéAPI
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+# Installation
+1. Clone this repository
+```git clone https://github.com/PedroGiacciani/Pokedex-2.0.git```
+2. Go to the project folder
+```cd. Pokedex-2.0```
+3. Install the dependencies
+```npm install```
+4.Initialize the server
+```npm run dev```
 
-## Expanding the ESLint configuration
+# Screenshots
+##Home page
+![Home page screenshot](./screenshots/home-page.png)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+##Description Page
+![Description page screenshot](./screenshots/description-page.png)
+
+##Mistery Pokemon Page
+![Mistery pokemon page screenshot](./screenshots/surprise-page.png)
+
+# Author
+Pedro Henrique Giacciani Ausgusto
+[Instagram](https://instagram.com/pedrogiacciani)
+[Linkedin](https://www.linkedin.com/in/pedro-giacciani-67232a355/)
