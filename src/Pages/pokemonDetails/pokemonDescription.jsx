@@ -12,16 +12,17 @@ import PokemonDetailsCard from './components/PokemonDetailsCard/PokemonDetailsCa
 
 import { getPokemonSpecies } from '../../services/speciesService.js';
 import { getTypes } from '../../services/typesServices.js';
+import { getOnePokemon } from '../../services/pokemonServices.js';
 
 const PokemonDescription = () => {
     const params = useParams()
     const navigate = useNavigate()
     const location = useLocation()
 
-    const pokemon = location.state?.pokemon
     const [species, setSpecies] = useState(null)
     const [types, setTypes] = useState([])
     const [error, setError] = useState('')
+    const [pokemonData, setPokemonData] = useState(location.state?.pokemon ||  null)
 
     useEffect(() => {
         const fetchSpecies = async() => {
@@ -47,12 +48,24 @@ const PokemonDescription = () => {
             }
         }
 
+        const fetchPokemon = async() => {
+            if(!pokemonData){
+                try{
+                    const data = getOnePokemon(params.id)
+                    setPokemonData(data)
+                }catch(error){
+                    setError(error)
+                }
+            }
+        }
+
         fetchSpecies()
         fetchTypes()
+        fetchPokemon()
     }, [params.id])
 
-    const pokemonType1 = pokemon.types[0].type.name
-    const pokemonType2 = pokemon.types[1]?.type.name
+    const pokemonType1 = pokemonData?.types[0].type.name
+    const pokemonType2 = pokemonData?.types[1]?.type.name
 
     const handleBackButtonClick = () => {
         navigate(-1)
