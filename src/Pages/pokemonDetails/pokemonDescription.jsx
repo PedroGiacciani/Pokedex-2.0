@@ -11,52 +11,63 @@ import PokemonImage from './components/PokemonImage/pokemonImage.jsx';
 import PokemonDetailsCard from './components/PokemonDetailsCard/PokemonDetailsCard.jsx';
 
 import { getPokemonSpecies } from '../../services/speciesService.js';
-import { getTypes } from '../../services/typesServices.js';
+import { getOnePokemon } from '../../services/pokemonServices.js';
+import {getTypes} from '../../services/typesServices.js'
+
 
 const PokemonDescription = () => {
     const params = useParams()
     const navigate = useNavigate()
     const location = useLocation()
 
-    const pokemon = location.state?.pokemon
+    const [pokemon, setPokemon] = useState(location.state?.pokemon || null)
     const [species, setSpecies] = useState(null)
     const [types, setTypes] = useState([])
     const [error, setError] = useState('')  
 
     useEffect(() => {
-        const fetchSpecies = async() => {
+        const fetchData = async() => {
             try{
-                const data = await getPokemonSpecies(params.id)
-                setSpecies(data)
-            } catch(error){
+                let pokemonAtual = pokemon
+
+                if(!pokemonAtual){
+                    pokemonAtual = await getOnePokemon(params.id)
+                    setPokemon(pokemonAtual)
+                }   
+
+                const type1 = await getTypes(pokemonAtual.types[0].type.name)
+                const type2 = pokemonAtual.types[1]? await getTypes(pokemonAtual.types[1].type.name) : null
+                setTypes(type2? [type1, type2] : [type1])
+
+                const species = await getPokemonSpecies(params.id)
+                setSpecies(species)
+            }catch(error){
                 setError(error)
             }
         }
 
-        const fetchTypes = async() => {
-            try{
-                const type1 = await getTypes(pokemon.types[0].type.name)
-                const type2 = await getTypes(pokemon.types[1]?.type.name)
-                if(type2 == ''){
-                    setTypes([type1])
-                }else{
-                    setTypes([type1, type2])
-                }
-            } catch(error){
-                setError(error)
-            }
-        }
-
-        fetchSpecies()
-        fetchTypes()
+        fetchData()
     }, [params.id])
-
-    const pokemonType1 = pokemon.types[0].type.name
-    const pokemonType2 = pokemon.types[1]?.type.name
 
     const handleBackButtonClick = () => {
         navigate(-1)
     }
+
+    useEffect(() => {
+        console.log(types)
+    }, [types])
+
+
+    if(!pokemon){
+        return  <div className='loading-message'>
+            <h3>We're Sorry! An error ocurred</h3>
+            <p>Wait a few minutes while we try to fix it!</p>
+            <p>{error.message}</p>
+        </div> 
+    }
+
+    const pokemonType1 = pokemon.types[0]?.type.name
+    const pokemonType2 = pokemon.types[1]?.type.name
 
     return ( 
         <>
