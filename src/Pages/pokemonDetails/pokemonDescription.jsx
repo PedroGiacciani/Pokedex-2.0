@@ -12,17 +12,16 @@ import PokemonDetailsCard from './components/PokemonDetailsCard/PokemonDetailsCa
 
 import { getPokemonSpecies } from '../../services/speciesService.js';
 import { getTypes } from '../../services/typesServices.js';
-import { getOnePokemon } from '../../services/pokemonServices.js';
 
 const PokemonDescription = () => {
     const params = useParams()
     const navigate = useNavigate()
     const location = useLocation()
 
+    const pokemon = location.state?.pokemon
     const [species, setSpecies] = useState(null)
     const [types, setTypes] = useState([])
-    const [error, setError] = useState('')
-    const [pokemonData, setPokemonData] = useState(location.state?.pokemon ||  null)
+    const [error, setError] = useState('')  
 
     useEffect(() => {
         const fetchSpecies = async() => {
@@ -36,8 +35,8 @@ const PokemonDescription = () => {
 
         const fetchTypes = async() => {
             try{
-                const type1 = await getTypes(pokemonData.types[0].type.name)
-                const type2 = await getTypes(pokemonData.types[1]?.type.name)
+                const type1 = await getTypes(pokemon.types[0].type.name)
+                const type2 = await getTypes(pokemon.types[1]?.type.name)
                 if(type2 == ''){
                     setTypes([type1])
                 }else{
@@ -48,24 +47,12 @@ const PokemonDescription = () => {
             }
         }
 
-        const fetchPokemon = async() => {
-            if(!pokemonData){
-                try{
-                    const data = getOnePokemon(params.id)
-                    setPokemonData(data)
-                }catch(error){
-                    setError(error)
-                }
-            }
-        }
-
         fetchSpecies()
         fetchTypes()
-        fetchPokemon()
     }, [params.id])
 
-    const pokemonType1 = pokemonData?.types[0].type.name
-    const pokemonType2 = pokemonData?.types[1]?.type.name
+    const pokemonType1 = pokemon.types[0].type.name
+    const pokemonType2 = pokemon.types[1]?.type.name
 
     const handleBackButtonClick = () => {
         navigate(-1)
@@ -87,9 +74,9 @@ const PokemonDescription = () => {
                     <div 
                         className="pokemon-details"
                         style={
-                            pokemonData.types.length > 1? 
+                            pokemon.types.length > 1? 
                             {
-                                backgroundImage: `linear-gradient(135deg, ${pokemonsTypes[pokemonType1].color}, ${pokemonsTypes[pokemonType2].backGround})`
+                                backgroundImage: `linear-gradient(135deg, ${pokemonsTypes[pokemonType1].backGround}, ${pokemonsTypes[pokemonType2].backGround})`
                             }
                             :
                             {
@@ -98,8 +85,8 @@ const PokemonDescription = () => {
                         }
                     >
                         <Header className='header' onClick={handleBackButtonClick}/>
-                        <PokemonImage pokemon={pokemonData} species={species} className='pokemon-image'/>
-                        <PokemonDetailsCard pokemon={pokemonData} types={types} className='pokemon-details-card'/>
+                        <PokemonImage pokemon={pokemon} species={species} className='pokemon-image'/>
+                        <PokemonDetailsCard pokemon={pokemon} types={types} className='pokemon-details-card'/>
                     </div>
                 )
             }     

@@ -49,7 +49,7 @@ const SurprisePage = () => {
                 <p>Double click the pokeball to reveal a random pokemon!</p>  
                 <div className="pokeball">
                     <img 
-                        src="src\assets\pokeball-img.png" 
+                        src="../../../public/pokeball-img.png" 
                         alt="pokeball image"
                         className={`is-opening-${isOpening}`} 
                         onDoubleClick={handlePokeballDoubleClick}
