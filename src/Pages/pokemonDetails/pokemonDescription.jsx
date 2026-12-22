@@ -50,7 +50,7 @@ const PokemonDescription = () => {
     }, [params.id])
 
     const handleBackButtonClick = () => {
-        navigate(-1)
+        navigate('/')
     }
 
     useEffect(() => {
