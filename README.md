@@ -32,13 +32,17 @@ An interactive pokédex made with react, javaScript and PokeApi featuring pokemo
 ```npm run dev```
 
 # Screenshots
-#Home page
+
+##Home page
+
 ![Home page screenshot](./screenshots/home-page.png)
 
-#Description Page
+##Description Page
+
 ![Description page screenshot](./screenshots/description-page.png)
 
-#Mistery Pokemon Page
+##Mistery Pokemon Page
+
 ![Mistery pokemon page screenshot](./screenshots/surprise-page.png)
 
 # Author
