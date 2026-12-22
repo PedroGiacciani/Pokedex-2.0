@@ -41,7 +41,7 @@ const Header = ({handleTypeFilterClick, typeFilter, handleSearchInputChange}) =>
             <div className="search">
                 <input type="text" placeholder='Search by name or id...' onChange={handleSearchInputChange}/>
                 <Button variant='special surprise' onClick={handleSurpriseButtonClick} >SURPRISE ME! &#x1F3B2;</Button>
-                <Button variant='special versus' onClick={handleBattleButtonClick}>VS BATTLE &#x2694;</Button>
+                {/* <Button variant='special versus' onClick={handleBattleButtonClick}>VS BATTLE &#x2694;</Button> */}
             </div>
         </header>
     )

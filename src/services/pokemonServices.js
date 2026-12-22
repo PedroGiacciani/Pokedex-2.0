@@ -8,7 +8,7 @@ export const getPokemons = async (limit, offset) => {
 
         return data
     } catch(error){
-        console.log(`Não foi possível fazer a requisição: ${error.message}`)
+        console.log(`It was not possible to make the requisition: ${error.message}`)
     }
 }
 
@@ -18,6 +18,6 @@ export const getOnePokemon = async (pokemonName) => {
 
         return data
     }catch(error){
-        console.log(`Não foi possível fazer a requisição: ${error.message}`)
+        console.log(`It was not possible to make the requisition: ${error.message}`)
     }
 }

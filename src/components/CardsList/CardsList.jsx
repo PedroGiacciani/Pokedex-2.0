@@ -15,6 +15,7 @@ const CardsList = ({typeFilter, searchValue}) => {
     const [loading, setLoading] = useState(true)
     const [totalPages, setTotalPages] = useState(0)
     const [search, setSearch] = useState([])
+    const [error, setError] = useState('')
 
     const limit = 20
 
@@ -55,7 +56,7 @@ const CardsList = ({typeFilter, searchValue}) => {
                     setTotalPages(Math.ceil(data.pokemon.length / limit))                
                 }
             } catch (error) {
-                console.log(error)
+                setError(error)
             } finally{
                 setLoading(false)
             }
@@ -78,8 +79,17 @@ const CardsList = ({typeFilter, searchValue}) => {
 
     return (  
         <>
-            <div className="cards">
-                {loading? (
+            <div className="cards">{
+                error? 
+                (
+                    <div className='loading-message'>
+                        <h3>We're Sorry! An error ocurred</h3>
+                        <p>Wait a few minutes while we try to fix it!</p>
+                        <p>{error.message}</p>
+                    </div>                    
+                ) 
+                :
+                loading? (
                     <div className='loading-message'>
                         <h3>Hunting pokémons...</h3>
                         <p>Gotta Load 'em All!</p>

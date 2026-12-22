@@ -21,20 +21,29 @@ const PokemonDescription = () => {
     const pokemon = location.state?.pokemon
     const [species, setSpecies] = useState(null)
     const [types, setTypes] = useState([])
+    const [error, setError] = useState('')
 
     useEffect(() => {
         const fetchSpecies = async() => {
-            const data = await getPokemonSpecies(params.id)
-            setSpecies(data)
+            try{
+                const data = await getPokemonSpecies(params.id)
+                setSpecies(data)
+            } catch(error){
+                setError(error)
+            }
         }
 
         const fetchTypes = async() => {
-            const type1 = await getTypes(pokemon.types[0].type.name)
-            const type2 = await getTypes(pokemon.types[1]?.type.name)
-            if(type2 == ''){
-                setTypes([type1])
-            }else{
-                setTypes([type1, type2])
+            try{
+                const type1 = await getTypes(pokemon.types[0].type.name)
+                const type2 = await getTypes(pokemon.types[1]?.type.name)
+                if(type2 == ''){
+                    setTypes([type1])
+                }else{
+                    setTypes([type1, type2])
+                }
+            } catch(error){
+                setError(error)
             }
         }
 
@@ -50,23 +59,38 @@ const PokemonDescription = () => {
     }
 
     return ( 
-        <div 
-            className="pokemon-details"
-            style={
-                pokemon.types.length > 1? 
-                {
-                    backgroundImage: `linear-gradient(135deg, ${pokemonsTypes[pokemonType1].color}, ${pokemonsTypes[pokemonType2].backGround})`
-                }
+        <>
+            {
+                error? 
+                (
+                    <div className='loading-message'>
+                        <h3>We're Sorry! An error ocurred</h3>
+                        <p>Wait a few minutes while we try to fix it!</p>
+                        <p>{error.message}</p>
+                    </div>   
+                )
                 :
-                {
-                    backgroundColor: `${pokemonsTypes[pokemonType1].backGround}`
-                }
-            }
-        >
-            <Header className='header' onClick={handleBackButtonClick}/>
-            <PokemonImage pokemon={pokemon} species={species} className='pokemon-image'/>
-            <PokemonDetailsCard pokemon={pokemon} types={types} className='pokemon-details-card'/>
-        </div>
+                (
+                    <div 
+                        className="pokemon-details"
+                        style={
+                            pokemon.types.length > 1? 
+                            {
+                                backgroundImage: `linear-gradient(135deg, ${pokemonsTypes[pokemonType1].color}, ${pokemonsTypes[pokemonType2].backGround})`
+                            }
+                            :
+                            {
+                                backgroundColor: `${pokemonsTypes[pokemonType1].backGround}`
+                            }
+                        }
+                    >
+                        <Header className='header' onClick={handleBackButtonClick}/>
+                        <PokemonImage pokemon={pokemon} species={species} className='pokemon-image'/>
+                        <PokemonDetailsCard pokemon={pokemon} types={types} className='pokemon-details-card'/>
+                    </div>
+                )
+            }     
+        </>
     );
 }
  
