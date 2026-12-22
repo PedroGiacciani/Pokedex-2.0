@@ -24,10 +24,13 @@ An interactive pokédex made with react, javaScript and PokeApi featuring pokemo
 # Installation
 1. Clone this repository
 ```git clone https://github.com/PedroGiacciani/Pokedex-2.0.git```
+
 2. Go to the project folder
 ```cd. Pokedex-2.0```
+
 3. Install the dependencies
 ```npm install```
+
 4.Initialize the server
 ```npm run dev```
 
