@@ -33,19 +33,21 @@ An interactive pokédex made with react, javaScript and PokeApi featuring pokemo
 
 # Screenshots
 
-##Home page
+## Home page
 
 ![Home page screenshot](./screenshots/home-page.png)
 
-##Description Page
+## Description Page
 
 ![Description page screenshot](./screenshots/description-page.png)
 
-##Mistery Pokemon Page
+## Mistery Pokemon Page
 
 ![Mistery pokemon page screenshot](./screenshots/surprise-page.png)
 
 # Author
 Pedro Henrique Giacciani Ausgusto
+
 [Instagram](https://instagram.com/pedrogiacciani)
+
 [Linkedin](https://www.linkedin.com/in/pedro-giacciani-67232a355/)
