@@ -36,8 +36,8 @@ const PokemonDescription = () => {
 
         const fetchTypes = async() => {
             try{
-                const type1 = await getTypes(pokemon.types[0].type.name)
-                const type2 = await getTypes(pokemon.types[1]?.type.name)
+                const type1 = await getTypes(pokemonData.types[0].type.name)
+                const type2 = await getTypes(pokemonData.types[1]?.type.name)
                 if(type2 == ''){
                     setTypes([type1])
                 }else{
@@ -87,7 +87,7 @@ const PokemonDescription = () => {
                     <div 
                         className="pokemon-details"
                         style={
-                            pokemon.types.length > 1? 
+                            pokemonData.types.length > 1? 
                             {
                                 backgroundImage: `linear-gradient(135deg, ${pokemonsTypes[pokemonType1].color}, ${pokemonsTypes[pokemonType2].backGround})`
                             }
@@ -98,8 +98,8 @@ const PokemonDescription = () => {
                         }
                     >
                         <Header className='header' onClick={handleBackButtonClick}/>
-                        <PokemonImage pokemon={pokemon} species={species} className='pokemon-image'/>
-                        <PokemonDetailsCard pokemon={pokemon} types={types} className='pokemon-details-card'/>
+                        <PokemonImage pokemon={pokemonData} species={species} className='pokemon-image'/>
+                        <PokemonDetailsCard pokemon={pokemonData} types={types} className='pokemon-details-card'/>
                     </div>
                 )
             }     
