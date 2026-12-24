@@ -21,21 +21,28 @@ const Attacks = ({types, stat}) => {
 
     return ( 
         <div className="attribute-stats">
-            {attacksFiltered.map((item) => (
-                <div className="attributes" key={item[0]}>
-                    <p className='attribute-value'>{item[1]}x</p>
-                    <p 
-                        className='attribute-name'
-                        style={                            
-                            {
-                                backgroundColor: `${pokemonsTypes[item[0]].badge}`
-                            }                           
-                        }
-                    >
-                        {item[0]}
-                    </p>
-                </div>
-            ))}
+            {
+                attacksFiltered.length === 0?
+                (
+                    <p>{`No ${stat} attacks`}</p>
+                )
+                :
+                attacksFiltered.map((item) => (
+                    <div className="attributes" key={item[0]}>
+                        <p className='attribute-value'>{item[1]}x</p>
+                        <p 
+                            className='attribute-name'
+                            style={                            
+                                {
+                                    backgroundColor: `${pokemonsTypes[item[0]].badge}`
+                                }                           
+                            }
+                        >
+                            {item[0]}
+                        </p>
+                    </div>
+                ))
+            }
         </div>
     );
 }

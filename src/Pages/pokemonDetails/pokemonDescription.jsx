@@ -53,11 +53,6 @@ const PokemonDescription = () => {
         navigate('/')
     }
 
-    useEffect(() => {
-        console.log(types)
-    }, [types])
-
-
     if(!pokemon){
         return  <div className='loading-message'>
             <h3>We're Sorry! An error ocurred</h3>

@@ -59,9 +59,9 @@ const SurprisePage = () => {
                             }
                         }}
                     />
-                    <div className={`flash-${isOpening}`}></div>
                 </div>   
             </div>
+            <div className={`flash-${isOpening}`}></div>
         </div>
     )
 }
